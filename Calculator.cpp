@@ -4,39 +4,36 @@
 #include <string>
 
 int main(){
-  std::string Expression;
-  std::string Cal;
-  int a;
-  int b;
+  std::string arg1, arg2, Oper;
+  int a, b;
+  int counter = 0;
 
-  std::cout << "연산을 입력하세요\n";
-  std::cin >> Expression ;
+  while(counter <= 5){
+    std::cout << "띄어쓰기로 구분하여 연산을 입력하세요\n";
+    std::cin >> arg1 >> Oper >> arg2;
 
-  a = Expression[0] - '0';
-  b = Expression[2] - '0';
-  Cal = Expression[1];
-  
+    a = std::stoi(arg1);
+    b = std::stoi(arg2);
 
-  if (Cal.compare("+") == 0){
-    std::cout << a + b;
-    return 0;
+    switch (Oper[0]){
+      case '+':
+        std::cout << a + b << "\n";
+        break;
+      case '-':
+        std::cout << a - b << "\n";
+        break;
+      case '*':
+        std::cout << a * b << "\n";
+        break;
+      case '/':
+        std::cout << a / b << "\n";
+        break;
+      case '%':
+        std::cout << a % b << "\n";
+        break;
+      default:
+        std::cout << "Invalid operator\n";
+    }
+    counter++;
   }
-  else if (Cal.compare("-") == 0)
-  {
-    std::cout << a - b;
-    return 0;
-  }
-  else if(Cal.compare("*") == 0){
-    std::cout << a * b;
-    return 0;
-  }
-  else if(Cal.compare("/") == 0){
-    std::cout << a / b;
-    return 0;
-  }
-  else{
-    std::cout << "Mod: " << a % b;
-    return 0;
-  }
-  
 }
